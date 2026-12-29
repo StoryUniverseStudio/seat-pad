@@ -1,0 +1,24 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "schema": 1,
+  "name": "seat-pad",
+  "title": "Seat pad",
+  "description": "One adjustable upholstered pad for Blender, for chair seats, backs, stools and benches.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/seat-pad",
+  "tags": [
+    "chair",
+    "cushion",
+    "fabric",
+    "furniture",
+    "modern",
+    "seat",
+    "upholstery"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {
+    "tested": "5.3"
+  }
+}
