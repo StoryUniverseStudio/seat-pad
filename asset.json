@@ -1,24 +1,134 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "seat-pad",
   "title": "Seat pad",
   "description": "One adjustable upholstered pad for Blender, for chair seats, backs, stools and benches.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/seat-pad",
-  "tags": [
-    "chair",
-    "cushion",
-    "fabric",
-    "furniture",
-    "modern",
-    "seat",
-    "upholstery"
-  ],
+  "tags": ["chair", "cushion", "fabric", "furniture", "modern", "seat", "upholstery"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {"id": "seat-pad", "name": "Seat pad", "offer": {"kind": "node_group", "name": "Seat pad"}, "settings": {"Seed": 1}},
+    {
+      "id": "back-pad",
+      "name": "Back pad",
+      "offer": {"kind": "node_group", "name": "Seat pad"},
+      "settings": {
+        "Seed": 2,
+        "Width": 0.39,
+        "Depth": 0.12,
+        "Thickness": 0.022,
+        "Corner radius": 0.012,
+        "Edge radius": 0.01,
+        "Fullness": 0.006,
+        "Dip": 0.0,
+        "Bow": -0.02
+      }
+    },
+    {
+      "id": "stool-pad",
+      "name": "Stool pad",
+      "offer": {"kind": "node_group", "name": "Seat pad"},
+      "settings": {"Seed": 3, "Width": 0.34, "Depth": 0.34, "Thickness": 0.045, "Corner radius": 0.17, "Fullness": 0.018}
+    },
+    {
+      "id": "bench-pad",
+      "name": "Bench pad",
+      "offer": {"kind": "node_group", "name": "Seat pad"},
+      "settings": {"Seed": 4, "Width": 1.2, "Depth": 0.38, "Thickness": 0.05, "Dip": 0.008}
+    }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Seat pad",
+        "kind": "node_group",
+        "file": "Seat pad.blend",
+        "settings": [
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          },
+          {"name": "Width", "type": "number", "unit": "m", "default": 0.4, "min": 0.05, "max": 3.0, "description": "Along X"},
+          {"name": "Depth", "type": "number", "unit": "m", "default": 0.4, "min": 0.05, "max": 3.0, "description": "Along Y"},
+          {"name": "Thickness", "type": "number", "unit": "m", "default": 0.035, "min": 0.008, "max": 0.3, "description": "At the edge"},
+          {
+            "name": "Corner radius",
+            "type": "number",
+            "unit": "m",
+            "default": 0.025,
+            "min": 0.004,
+            "max": 0.3,
+            "description": "Seen from above"
+          },
+          {
+            "name": "Edge radius",
+            "type": "number",
+            "unit": "m",
+            "default": 0.014,
+            "min": 0.002,
+            "max": 0.1,
+            "description": "How rounded the upper edge is"
+          },
+          {
+            "name": "Fullness",
+            "type": "number",
+            "unit": "m",
+            "default": 0.012,
+            "min": 0.0,
+            "max": 0.15,
+            "description": "How far the middle swells above the edge"
+          },
+          {
+            "name": "Bow",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0,
+            "min": -0.3,
+            "max": 0.3,
+            "description": "Curves it across its width, so its middle moves up this much"
+          },
+          {
+            "name": "Puckers",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.4,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Small pulls in the cover, mostly at the corners"
+          },
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000},
+          {
+            "name": "Dip",
+            "type": "number",
+            "unit": "m",
+            "default": 0.004,
+            "min": 0.0,
+            "max": 0.1,
+            "description": "How far the middle has been pressed down"
+          },
+          {"name": "Edge wear", "type": "number", "unit": "factor", "default": 0.35, "min": 0.0, "max": 1.0},
+          {
+            "name": "Dirt",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.3,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Along the lower edge"
+          }
+        ],
+        "slots": ["Cover", "Underside"],
+        "attributes": ["UVMap", "cavity", "wear"]
+      },
+      {"name": "Seat pad", "kind": "object", "file": "Seat pad.blend"}
+    ]
   }
 }

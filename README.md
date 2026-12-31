@@ -12,7 +12,7 @@ One adjustable upholstered pad for Blender, for chair seats, backs, stools and b
 ## Quick start
 
 1. **For an adjustable one,** open `Seat pad.blend`, or append the **Seat pad** object to your scene. Select it and change the settings in its **Seat pad** modifier.
-2. **For a ready-made one,** append it from the Hero, Standard or Background file.
+2. **For a common size,** use the settings under [Common sizes](#common-sizes).
 3. Replace the placeholder materials: **Cover** and **Underside** go with [Upholstery fabric](https://github.com/StoryUniverseStudio/upholstery-fabric) or [Coated fabric](https://github.com/StoryUniverseStudio/coated-fabric).
 
 The origin is the middle of its underside. The width runs along X. Made and tested in Blender 5.3. Older versions haven't been tested.
@@ -33,7 +33,13 @@ The origin is the middle of its underside. The width runs along X. Made and test
 | Cover, Underside | The materials |
 | Detail | Hero, Standard or Background |
 
-## Ready-made
+## Common sizes
+
+These are settings, not finished files. Each one is under `presets` in [asset.json](asset.json), so you can set the same numbers yourself, or have a finished shape made. For that you need [Asset format](https://github.com/StoryUniverseStudio/asset-format) in a folder beside this one:
+
+```
+blender -b --factory-startup --python-exit-code 1 -P ../asset-format/compile.py -- asset.json --library .. --make "seat-pad:Hero"
+```
 
 | Pad | Size |
 |---|---|
@@ -44,19 +50,15 @@ The origin is the middle of its underside. The width runs along X. Made and test
 
 Thickness is at the edge. The middle is a little higher.
 
-Names, sizes and origins match in every file, so you can swap one level for another.
+Names, sizes and origins match at every level, so you can swap one level for another.
 
 ## Where the design comes from
 
 It's a common type of padded seat. The sizes are typical ones, not measured from any chair.
 
-## Rebuilding it
+## Changing the design
 
-From this folder, run:
-
-```
-blender -b --factory-startup --python-exit-code 1 -P source/build.py
-```
+You don't need any scripts to use this. The one that makes the Blender file is in [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring), with those for our other assets.
 
 Notes for AI agents are in [AGENTS.md](AGENTS.md). The version and other details are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
 
@@ -79,4 +81,5 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.1.0:** finished files are no longer stored here. Their settings are under `presets` in `asset.json`, and [Asset format](https://github.com/StoryUniverseStudio/asset-format) makes them. The script has moved to [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring). The adjustable file is the same
 - **1.0.0:** first version
